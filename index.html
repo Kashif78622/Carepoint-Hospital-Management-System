@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carepoint HMS — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Favicon - Using external file -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" bgcolor="black" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.ico">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #081a26;
+      --navy-900: #0a2540;
+      --navy-800: #123257;
+      --surface: #f3f7f8;
+      --card: #ffffff;
+      --ink: #13242b;
+      --ink-soft: #5b6b73;
+      --ink-faint: #8a98a0;
+      --line: #dde5e8;
+      --line-soft: #eaf0f1;
+      --good: #2f9e64;
+      --accent: #0e7c7b;
+      --accent-soft: #0e7c7b1a;
+      --accent-dark: #0b5f5e;
+      --error: #dc3545;
+      --error-bg: #f8d7da;
+      --error-border: #f5c6cb;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 24px 60px -28px rgba(8, 26, 38, 0.35);
+      --font-display: 'Manrope', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--surface);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    input {
+      font-family: inherit;
+    }
+
+    a {
+      color: var(--accent-dark);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .portal {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(360px, 42%) 1fr;
+    }
+
+    /* LEFT PANEL */
+    .brand-panel {
+      position: relative;
+      background: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.07), transparent 40%),
+        linear-gradient(165deg, var(--navy-900) 0%, var(--navy-950) 100%);
+      color: #eaf2f1;
+      padding: 48px 44px 36px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .brand-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 75%);
+      pointer-events: none;
+    }
+
+    .brand-top {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(155deg, var(--accent) 0%, var(--accent-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(14, 124, 123, 0.55);
+    }
+
+    .brand-mark svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .brand-word {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-word span {
+      display: block;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #8fb9b6;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    .brand-hero {
+      position: relative;
+      margin-top: 34px;
+    }
+
+    .brand-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+      max-width: 9.6em;
+    }
+
+    .brand-hero p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #b9cdcb;
+      max-width: 30em;
+      margin: 0;
+    }
+
+    .directory {
+      position: relative;
+      margin-top: 26px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      backdrop-filter: blur(2px);
+    }
+
+    .directory-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7fa6a3;
+      margin: 0 0 12px;
+    }
+
+    .directory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 18px;
+    }
+
+    .directory-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      color: #d3e2e0;
+    }
+
+    .directory-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .directory-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #7fa6a3;
+      margin-left: auto;
+      padding-left: 8px;
+    }
+
+    .brand-bottom {
+      position: relative;
+      margin-top: auto;
+      padding-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #8aa8a5;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--good);
+      box-shadow: 0 0 0 3px rgba(47, 158, 100, 0.22);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 3px rgba(47, 158, 100, 0.22);
+      }
+
+      50% {
+        box-shadow: 0 0 0 6px rgba(47, 158, 100, 0.10);
+      }
+    }
+
+    #clock {
+      font-family: var(--font-mono);
+    }
+
+    /* RIGHT PANEL */
+    .auth-panel {
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 32px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 8px;
+    }
+
+    .auth-card h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px;
+    }
+
+    .auth-card>p.sub {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    legend {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 0 0 10px;
+      width: 100%;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-chip {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 6px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color .15s, transform .15s, box-shadow .15s;
+      text-align: center;
+    }
+
+    .role-chip::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+    }
+
+    .role-chip:hover {
+      transform: translateY(-1px);
+      border-color: var(--ink-faint);
+    }
+
+    .role-chip .ic {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-soft);
+    }
+
+    .role-chip .ic svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .role-chip .lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .role-chip .code {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
+    }
+
+    .role-chip .stripe {
+      position: absolute;
+      bottom: 0;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      border-radius: 2px 2px 0 0;
+      background: var(--chip-color, var(--line));
+      opacity: 0;
+      transition: opacity .15s;
+    }
+
+    .role-chip[aria-checked="true"] {
+      border-color: var(--chip-color);
+      background: color-mix(in srgb, var(--chip-color) 7%, white);
+      box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--chip-color) 60%, transparent);
+    }
+
+    .role-chip[aria-checked="true"] .ic {
+      color: var(--chip-color);
+    }
+
+    .role-chip[aria-checked="true"] .stripe {
+      opacity: 1;
+    }
+
+    .role-chip[aria-checked="true"]::before {
+      border-color: var(--chip-color);
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      margin-top: 6px;
+      font-family: var(--font-mono);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 14px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--ink);
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    .input-wrap input::placeholder {
+      color: var(--ink-faint);
+    }
+
+    .input-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px var(--accent-soft);
+      outline: none;
+    }
+
+    .input-wrap input.error {
+      border-color: var(--error);
+    }
+
+    .input-wrap input.error:focus {
+      box-shadow: 0 0 0 3.5px rgba(220, 53, 69, 0.2);
+    }
+
+    .field-error {
+      color: var(--error);
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--ink-faint);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      border-radius: 6px;
+    }
+
+    .toggle-pw:hover {
+      color: var(--ink-soft);
+    }
+
+    .toggle-pw svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 17px;
+      font-size: 13px;
+    }
+
+    .check-remember {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink-soft);
+    }
+
+    .check-remember input {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+    }
+
+    .row-between a {
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .row-between a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent-dark);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background .15s, transform .1s;
+      position: relative;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-primary .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+
+    .btn-primary.loading .spinner {
+      display: block;
+    }
+
+    .btn-primary.loading .btn-text {
+      display: none;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .privacy-note {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      line-height: 1.5;
+    }
+
+    .privacy-note svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--ink-faint);
+    }
+
+    .emergency-link {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 11.5px;
+      color: #a8423f;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .emergency-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ============================================ */
+    /* TOAST NOTIFICATION - TOP OF SCREEN */
+    /* ============================================ */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      width: 100%;
+      max-width: 500px;
+      padding: 0 20px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transform: translateY(-20px);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      pointer-events: auto;
+      border-left: 5px solid var(--good);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.hide {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+
+    .toast.error {
+      border-left-color: var(--error);
+    }
+
+    .toast.success {
+      border-left-color: var(--good);
+    }
+
+    .toast.warning {
+      border-left-color: #f0ad4e;
+    }
+
+    .toast-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .toast.error .toast-icon {
+      background: var(--error-bg);
+    }
+
+    .toast.success .toast-icon {
+      background: #d4edda;
+    }
+
+    .toast.warning .toast-icon {
+      background: #fff3cd;
+    }
+
+    .toast-content {
+      flex: 1;
+    }
+
+    .toast-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .toast-message {
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .toast-close {
+      background: none;
+      border: none;
+      color: var(--ink-faint);
+      cursor: pointer;
+      padding: 4px;
+      font-size: 18px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .toast-close:hover {
+      color: var(--ink);
+    }
+
+    .toast-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--good);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      transition: width 3s linear;
+      width: 100%;
+    }
+
+    .toast.error .toast-progress {
+      background: var(--error);
+    }
+
+    .toast.warning .toast-progress {
+      background: #f0ad4e;
+    }
+
+    /* Responsive */
+    @media (max-width:980px) {
+      .portal {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-panel {
+        padding: 32px 26px 26px;
+      }
+
+      .brand-hero {
+        margin-top: 28px;
+      }
+
+      .brand-hero p {
+        display: none;
+      }
+
+      .directory {
+        display: none;
+      }
+
+      .brand-bottom {
+        padding-top: 18px;
+        margin-top: 18px;
+      }
+
+      .auth-panel {
+        padding: 32px 22px 48px;
+      }
+    }
+
+    @media (max-width:480px) {
+      .role-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+
+      .role-chip .lbl {
+        font-size: 9.5px;
+      }
+
+      .role-chip .code {
+        display: none;
+      }
+
+      .auth-card h2 {
+        font-size: 23px;
+      }
+
+      .toast-container {
+        top: 10px;
+        padding: 0 10px;
+      }
+
+      .toast {
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body data-role="doctor">
+  <div class="portal">
+    <!-- LEFT PANEL -->
+    <aside class="brand-panel">
+      <div class="brand-top">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+            <path d="M12 3v18M3 12h18" />
+          </svg>
+        </div>
+        <div class="brand-word">Carepoint<span>Hospital Management System</span></div>
+      </div>
+      <div class="brand-hero">
+        <h1>One portal for every role in the hospital.</h1>
+        <p>Clinical staff, support teams, and patients all sign in through the same secure gateway. Choose your role,
+          and Carepoint routes you straight to the workspace built for it.</p>
+      </div>
+      <div class="directory">
+        <p class="directory-title">Department Directory</p>
+        <div class="directory-grid">
+          <div class="directory-item"><span class="directory-dot" style="background:#e2625f"></span>Emergency<span
+              class="directory-code">L1·ER</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#0e7c7b"></span>Outpatient<span
+              class="directory-code">L1·OPD</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#3e8e5a"></span>Maternity &amp;
+            NICU<span class="directory-code">L2·MAT</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#7c4fa3"></span>Pharmacy<span
+              class="directory-code">L1·PHM</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#1b8aa0"></span>Laboratory<span
+              class="directory-code">L2·LAB</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#c97a2e"></span>Radiology<span
+              class="directory-code">L2·RAD</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#2a5c9a"></span>Surgery / OT<span
+              class="directory-code">L3·OT</span></div>
+          <div class="directory-item"><span class="directory-dot" style="background:#5c6770"></span>Billing &amp;
+            Records<span class="directory-code">G·ADM</span></div>
+        </div>
+      </div>
+      <div class="brand-bottom">
+        <div class="status-pill"><span class="status-dot"></span>All systems operational</div>
+        <div id="clock">—</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="auth-panel">
+      <div class="auth-card">
+        <p class="eyebrow">Secure sign-in</p>
+        <h2>Welcome back</h2>
+        <p class="sub">Select your role, then enter your credentials. The same portal serves every account type at this
+          facility.</p>
+
+        <form id="loginForm" action="login.php" method="POST" novalidate>
+          <input type="hidden" name="role" id="roleInput" value="doctor">
+          <fieldset>
+            <legend id="roleLegend">I am signing in as</legend>
+            <div class="role-grid" role="radiogroup" aria-labelledby="roleLegend" id="roleGrid">
+              <!-- chips injected by JS -->
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="userId" id="userIdLabel">Staff ID or Email</label>
+            <div class="input-wrap">
+              <input type="text" id="userId" name="userId" autocomplete="username" placeholder="" required>
+            </div>
+            <p class="field-hint" id="idHint"></p>
+            <div class="field-error" id="userIdError">Please enter your User ID or Email</div>
+          </div>
+
+          <div class="field" style="margin-bottom:11px;">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input type="password" id="password" name="password" autocomplete="current-password"
+                placeholder="Enter your password" required>
+              <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password" aria-pressed="false">
+                <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="field-error" id="passwordError">Please enter your password</div>
+          </div>
+
+          <div class="row-between">
+            <label class="check-remember">
+              <input type="checkbox" id="remember" name="remember"> Remember this device
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="btn-text">Sign in</span>
+            <span class="spinner"></span>
+          </button>
+        </form>
+
+        <div class="privacy-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="10" width="16" height="10" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+          </svg>
+          <span>Connections are encrypted. This system handles protected health information — all sign-ins and record
+            access are logged for audit and compliance.</span>
+        </div>
+        <a href="#" class="emergency-link">Emergency override access →</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    // ============================================
+    // TOAST NOTIFICATION SYSTEM
+    // ============================================
+    function showToast(title, message, type = 'error', duration = 3000) {
+      const container = document.getElementById('toastContainer');
+
+      // Create toast element
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+
+      // Icon based on type
+      let icon = '❌';
+      if (type === 'success') icon = '✅';
+      if (type === 'warning') icon = '⚠️';
+
+      toast.innerHTML = `
+        <div class="toast-icon">${icon}</div>
+        <div class="toast-content">
+          <div class="toast-title">${title}</div>
+          <div class="toast-message">${message}</div>
+        </div>
+        <button class="toast-close" aria-label="Close notification">×</button>
+        <div class="toast-progress"></div>
+      `;
+
+      container.appendChild(toast);
+
+      // Trigger show animation
+      requestAnimationFrame(() => {
+        toast.classList.add('show');
+      });
+
+      // Auto dismiss after duration
+      const progress = toast.querySelector('.toast-progress');
+      progress.style.transition = `width ${duration}ms linear`;
+      progress.style.width = '0%';
+
+      let timeoutId = setTimeout(() => {
+        dismissToast(toast);
+      }, duration);
+
+      // Close button
+      const closeBtn = toast.querySelector('.toast-close');
+      closeBtn.addEventListener('click', () => {
+        clearTimeout(timeoutId);
+        dismissToast(toast);
+      });
+
+      // Click outside to close (optional)
+      toast.addEventListener('click', (e) => {
+        if (e.target === toast || e.target.closest('.toast-content')) {
+          // Don't close on content click
+        }
+      });
+
+      return toast;
+    }
+
+    function dismissToast(toast) {
+      if (toast.classList.contains('hide')) return;
+
+      toast.classList.remove('show');
+      toast.classList.add('hide');
+
+      // Remove from DOM after animation
+      setTimeout(() => {
+        if (toast.parentNode) {
+          toast.parentNode.removeChild(toast);
+        }
+      }, 400);
+    }
+
+    // Clear all toasts
+    function clearToasts() {
+      const container = document.getElementById('toastContainer');
+      const toasts = container.querySelectorAll('.toast');
+      toasts.forEach(toast => dismissToast(toast));
+    }
+
+    // ============================================
+    // ROLE DEFINITIONS
+    // ============================================
+    const roles = [
+      { key: "admin", label: "Administrator", code: "ADM-0001", color: "#2a5c9a", idLabel: "Admin ID or Email", placeholder: "e.g. ADM-0001", hint: "Format: ADM- followed by 4 digits", icon: `<path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z"/><path d="m9 12 2 2 4-4"/>` },
+      { key: "doctor", label: "Doctor", code: "DR-0000", color: "#0e7c7b", idLabel: "Physician ID or Email", placeholder: "e.g. DR-1138", hint: "Format: DR- followed by 4 digits", icon: `<path d="M5 3v6a4 4 0 0 0 8 0V3"/><path d="M9 3v6"/><path d="M17 9v3a5 5 0 0 1-10 0"/><circle cx="19" cy="6" r="2.2"/>` },
+      { key: "nurse", label: "Nurse", code: "RN-0000", color: "#3e8e5a", idLabel: "Nurse ID or Email", placeholder: "e.g. RN-4420", hint: "Format: RN- followed by 4 digits", icon: `<path d="M12 21s-7-4.4-9.5-8.8C.7 8.6 2.4 5 6 5c2 0 3.3 1 4 2 .7-1 2-2 4-2 3.6 0 5.3 3.6 3.5 7.2C19 16.6 12 21 12 21Z"/><path d="M9 12h2l1-2 1 4 1-2h2"/>` },
+      { key: "pharmacist", label: "Pharmacist", code: "RPH-000", color: "#7c4fa3", idLabel: "Pharmacist ID or Email", placeholder: "e.g. RPH-318", hint: "Format: RPH- followed by 3 digits", icon: `<rect x="4" y="9" width="16" height="9" rx="3" transform="rotate(-20 12 12)"/><path d="M9 11.5 14.5 9" />` },
+      { key: "lab", label: "Lab Tech", code: "LAB-000", color: "#1b8aa0", idLabel: "Lab Tech ID or Email", placeholder: "e.g. LAB-072", hint: "Format: LAB- followed by 3 digits", icon: `<path d="M9 2h6"/><path d="M10 2v6.5L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8.5V2"/><path d="M7.5 14h9"/>` },
+      { key: "reception", label: "Front Desk", code: "FD-0000", color: "#c97a2e", idLabel: "Front Desk ID or Email", placeholder: "e.g. FD-2207", hint: "Format: FD- followed by 4 digits", icon: `<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M3 9h18"/><path d="M7 13h6"/>` },
+      { key: "billing", label: "Billing", code: "BIL-000", color: "#5c6770", idLabel: "Billing Staff ID or Email", placeholder: "e.g. BIL-554", hint: "Format: BIL- followed by 3 digits", icon: `<path d="M6 3h9l3 3v15H6Z"/><path d="M9 8h6M9 12h6M9 16h4"/>` },
+      { key: "patient", label: "Patient", code: "PT-00000", color: "#c9534f", idLabel: "Patient ID or Email", placeholder: "e.g. PT-58821", hint: "Format: PT- followed by 5 digits, or your email", icon: `<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="2.6"/><path d="M8 17c.7-2 2-3 4-3s3.3 1 4 3"/>` }
+    ];
+
+    const grid = document.getElementById('roleGrid');
+    roles.forEach((r) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'role-chip';
+      chip.setAttribute('role', 'radio');
+      chip.setAttribute('aria-checked', r.key === 'admin' ? 'true' : 'false');
+      chip.style.setProperty('--chip-color', r.color);
+      chip.dataset.key = r.key;
+      chip.innerHTML = `
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${r.icon}</svg></span>
+      <span class="lbl">${r.label}</span>
+      <span class="code">${r.code}</span>
+      <span class="stripe"></span>
+    `;
+      chip.addEventListener('click', () => selectRole(r.key));
+      grid.appendChild(chip);
+    });
+
+    function selectRole(key) {
+      const role = roles.find(r => r.key === key);
+      document.body.dataset.role = key;
+      document.documentElement.style.setProperty('--accent', role.color);
+      document.documentElement.style.setProperty('--accent-dark', shade(role.color, -12));
+      document.documentElement.style.setProperty('--accent-soft', role.color + '1a');
+      document.getElementById('roleInput').value = key;
+      [...grid.children].forEach(c => c.setAttribute('aria-checked', c.dataset.key === key ? 'true' : 'false'));
+      document.getElementById('userIdLabel').textContent = role.idLabel;
+      document.getElementById('userId').placeholder = role.placeholder;
+      document.getElementById('idHint').textContent = role.hint;
+
+      // Clear any previous errors
+      document.getElementById('userId').classList.remove('error');
+      document.getElementById('userIdError').classList.remove('visible');
+    }
+
+    function shade(hex, percent) {
+      const num = parseInt(hex.slice(1), 16);
+      let r = (num >> 16) + Math.round(255 * percent / 100);
+      let g = ((num >> 8) & 0xff) + Math.round(255 * percent / 100);
+      let b = (num & 0xff) + Math.round(255 * percent / 100);
+      r = Math.max(0, Math.min(255, r));
+      g = Math.max(0, Math.min(255, g));
+      b = Math.max(0, Math.min(255, b));
+      return '#' + (1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1);
+    }
+
+    // Default to admin
+    selectRole('admin');
+
+    // Password toggle
+    const pwInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePw');
+    const eyeIcon = document.getElementById('eyeIcon');
+    toggleBtn.addEventListener('click', () => {
+      const show = pwInput.type === 'password';
+      pwInput.type = show ? 'text' : 'password';
+      toggleBtn.setAttribute('aria-pressed', String(show));
+      toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      eyeIcon.innerHTML = show ?
+        `<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M6.6 6.7C3.9 8.3 2 12 2 12s4 7 11 7c1.9 0 3.6-.5 5-1.2"/><path d="M17.5 17.4C20 15.8 22 12 22 12s-1.3-2.3-3.6-4.2"/>` :
+        `<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/>`;
+    });
+
+    // Clock
+    function tick() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB', {
+        hour: '2-digit', minute: '2-digit',
+        second: '2-digit', hour12: false
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ============================================
+    // FORM HANDLING
+    // ============================================
+    const form = document.getElementById('loginForm');
+    const userIdInput = document.getElementById('userId');
+    const passwordInput = document.getElementById('password');
+    const userIdError = document.getElementById('userIdError');
+    const passwordError = document.getElementById('passwordError');
+    const submitBtn = document.getElementById('submitBtn');
+    const roleInput = document.getElementById('roleInput');
+
+    // Role format validation patterns
+    const rolePatterns = {
+      admin: /^ADM-\d{4}$/,
+      doctor: /^DR-\d{4}$/,
+      nurse: /^RN-\d{4}$/,
+      pharmacist: /^RPH-\d{3}$/,
+      lab: /^LAB-\d{3}$/,
+      reception: /^FD-\d{4}$/,
+      billing: /^BIL-\d{3}$/,
+      patient: /^PT-\d{5}$/
+    };
+
+    function validateUserIdFormat(userId, role) {
+      // If it looks like an email, validate email format
+      if (userId.includes('@')) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userId);
+      }
+      // Check against role pattern
+      const pattern = rolePatterns[role];
+      return pattern ? pattern.test(userId) : true;
+    }
+
+    // Real-time validation
+    userIdInput.addEventListener('blur', function () {
+      const role = roleInput.value;
+      const value = this.value.trim();
+
+      if (value === '') {
+        this.classList.add('error');
+        userIdError.textContent = 'Please enter your User ID or Email';
+        userIdError.classList.add('visible');
+      } else if (!validateUserIdFormat(value, role)) {
+        this.classList.add('error');
+        const roleLabel = roles.find(r => r.key === role)?.label || role;
+        userIdError.textContent = `Please enter a valid ${roleLabel} ID format (e.g., ${roles.find(r => r.key === role)?.code})`;
+        userIdError.classList.add('visible');
+      } else {
+        this.classList.remove('error');
+        userIdError.classList.remove('visible');
+      }
+    });
+
+    userIdInput.addEventListener('input', function () {
+      const role = roleInput.value;
+      const value = this.value.trim();
+
+      if (value !== '' && validateUserIdFormat(value, role)) {
+        this.classList.remove('error');
+        userIdError.classList.remove('visible');
+      }
+    });
+
+    passwordInput.addEventListener('blur', function () {
+      if (this.value.trim() === '') {
+        this.classList.add('error');
+        passwordError.classList.add('visible');
+      } else {
+        this.classList.remove('error');
+        passwordError.classList.remove('visible');
+      }
+    });
+
+    passwordInput.addEventListener('input', function () {
+      if (this.value.trim() !== '') {
+        this.classList.remove('error');
+        passwordError.classList.remove('visible');
+      }
+    });
+
+    // Form submission
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      // Clear previous toasts
+      clearToasts();
+
+      // Validate
+      let isValid = true;
+      const role = roleInput.value;
+      const userId = userIdInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      // Validate User ID
+      if (userId === '') {
+        userIdInput.classList.add('error');
+        userIdError.textContent = 'Please enter your User ID or Email';
+        userIdError.classList.add('visible');
+        isValid = false;
+      } else if (!validateUserIdFormat(userId, role)) {
+        userIdInput.classList.add('error');
+        const roleLabel = roles.find(r => r.key === role)?.label || role;
+        userIdError.textContent = `Please enter a valid ${roleLabel} ID format (e.g., ${roles.find(r => r.key === role)?.code})`;
+        userIdError.classList.add('visible');
+        isValid = false;
+      }
+
+      // Validate Password
+      if (password === '') {
+        passwordInput.classList.add('error');
+        passwordError.classList.add('visible');
+        isValid = false;
+      }
+
+      if (!isValid) {
+        showToast('Validation Error', 'Please fill in all required fields correctly.', 'warning');
+        return;
+      }
+
+      // Show loading state
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('login.php', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Show success toast
+          showToast('Login Successful', `Welcome, ${result.full_name || 'User'}! Redirecting to your dashboard...`, 'success');
+
+          // Redirect after a short delay to show the toast
+          setTimeout(() => {
+            window.location.href = result.redirect || 'dashboard.php';
+          }, 1500);
+        } else {
+          // Show error toast
+          let errorMessage = result.message || 'Invalid credentials. Please try again.';
+
+          // Customize error message based on type
+          if (errorMessage.toLowerCase().includes('user') && errorMessage.toLowerCase().includes('not found')) {
+            showToast('User Not Found', 'The User ID or Email you entered does not exist in our system.', 'error');
+          } else if (errorMessage.toLowerCase().includes('password') || errorMessage.toLowerCase().includes('credential')) {
+            showToast('Invalid Password', 'The password you entered is incorrect. Please try again.', 'error');
+          } else if (errorMessage.toLowerCase().includes('role')) {
+            showToast('Role Mismatch', 'The selected role does not match your account. Please select the correct role.', 'error');
+          } else if (errorMessage.toLowerCase().includes('deactivated')) {
+            showToast('Account Deactivated', 'Your account has been deactivated. Please contact IT support.', 'error');
+          } else if (errorMessage.toLowerCase().includes('attempt')) {
+            showToast('Too Many Attempts', 'Too many failed login attempts. Please try again after 15 minutes.', 'error');
+          } else {
+            showToast('Login Failed', errorMessage, 'error');
+          }
+
+          // Reset password field
+          passwordInput.value = '';
+          passwordInput.focus();
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        showToast('Connection Error', 'Unable to connect to the server. Please check your internet connection and try again.', 'error');
+      } finally {
+        // Reset button state
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+      }
+    });
+
+    // Check for error parameter in URL (for server-side errors)
+    const urlParams = new URLSearchParams(window.location.search);
+    const errorMsg = urlParams.get('error');
+    if (errorMsg) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+      setTimeout(() => {
+        showToast('Login Error', decodeURIComponent(errorMsg), 'error');
+      }, 500);
+    }
+
+    // Enter key support
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        const activeElement = document.activeElement;
+        if (activeElement && (activeElement.id === 'userId' || activeElement.id === 'password')) {
+          form.dispatchEvent(new Event('submit'));
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

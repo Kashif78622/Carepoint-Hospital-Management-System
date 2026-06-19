@@ -1,0 +1,16 @@
+[19-Jun-2026 08:00:20 Asia/Karachi] Admin used default password - password should be changed!
+[19-Jun-2026 08:00:31 Asia/Karachi] Admin used default password - password should be changed!
+[19-Jun-2026 08:00:39 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 44
+[19-Jun-2026 08:00:39 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 45
+[19-Jun-2026 08:00:39 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 46
+[19-Jun-2026 08:19:44 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 44
+[19-Jun-2026 08:19:44 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 45
+[19-Jun-2026 08:19:44 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 46
+[19-Jun-2026 05:25:07 Europe/Berlin] Database connection failed: SQLSTATE[HY000] [1049] Unknown database 'carepoint_hms'
+[19-Jun-2026 05:25:07 Europe/Berlin] Database connection failed: SQLSTATE[HY000] [1049] Unknown database 'carepoint_hms'
+[19-Jun-2026 08:27:34 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 44
+[19-Jun-2026 08:27:34 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 45
+[19-Jun-2026 08:27:34 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 46
+[19-Jun-2026 08:29:00 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 44
+[19-Jun-2026 08:29:00 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 45
+[19-Jun-2026 08:29:00 Asia/Karachi] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 46
