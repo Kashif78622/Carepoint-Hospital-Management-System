@@ -1,5 +1,5 @@
 <?php
-// doctor/dashboard.php - Doctor Dashboard
+// doctor/dashboard.php - Doctor Dashboard with Real Data
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -39,41 +39,155 @@ $stats = [
     'pending_tasks' => []
 ];
 
-// Mock data for doctor dashboard (since we don't have patient tables yet)
-// In production, these would come from the database
-$stats['total_patients'] = 45;
-$stats['today_appointments'] = 8;
-$stats['pending_appointments'] = 3;
-$stats['completed_appointments'] = 5;
-$stats['total_prescriptions'] = 12;
-$stats['pending_lab_results'] = 4;
+if ($pdo) {
+    try {
+        // ===== TOTAL PATIENTS =====
+        $stmt = $pdo->prepare("SELECT COUNT(*) as total FROM patients WHERE created_by = ?");
+        $stmt->execute([$doctor_user_id]);
+        $stats['total_patients'] = $stmt->fetch()['total'];
 
-// Today's schedule (mock data)
-$stats['today_schedule'] = [
-    ['time' => '09:00 AM', 'patient' => 'Ahmed Khan', 'type' => 'Consultation', 'status' => 'Completed'],
-    ['time' => '09:30 AM', 'patient' => 'Fatima Ali', 'type' => 'Follow-up', 'status' => 'Completed'],
-    ['time' => '10:00 AM', 'patient' => 'Muhammad Usman', 'type' => 'Check-up', 'status' => 'In Progress'],
-    ['time' => '10:30 AM', 'patient' => 'Ayesha Siddiqui', 'type' => 'Consultation', 'status' => 'Scheduled'],
-    ['time' => '11:00 AM', 'patient' => 'Bilal Ahmed', 'type' => 'Lab Results Review', 'status' => 'Scheduled'],
-    ['time' => '11:30 AM', 'patient' => 'Sana Mir', 'type' => 'Follow-up', 'status' => 'Scheduled'],
-    ['time' => '12:00 PM', 'patient' => 'Hamza Ali', 'type' => 'Consultation', 'status' => 'Scheduled'],
-    ['time' => '02:00 PM', 'patient' => 'Zara Khan', 'type' => 'Check-up', 'status' => 'Scheduled'],
-];
+        // ===== TODAY'S APPOINTMENTS =====
+        $stmt = $pdo->prepare("
+            SELECT 
+                COUNT(*) as total,
+                SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) as completed,
+                SUM(CASE WHEN status IN ('Scheduled', 'In Progress') THEN 1 ELSE 0 END) as pending
+            FROM appointments 
+            WHERE doctor_id = ? AND appointment_date = CURDATE()
+        ");
+        $stmt->execute([$doctor_user_id]);
+        $apt_stats = $stmt->fetch();
+        
+        $stats['today_appointments'] = $apt_stats['total'] ?? 0;
+        $stats['completed_appointments'] = $apt_stats['completed'] ?? 0;
+        $stats['pending_appointments'] = $apt_stats['pending'] ?? 0;
 
-// Recent patients (mock data)
-$stats['recent_patients'] = [
-    ['id' => 'PT-00001', 'name' => 'Ahmed Khan', 'last_visit' => '2024-01-15', 'condition' => 'Hypertension'],
-    ['id' => 'PT-00002', 'name' => 'Fatima Ali', 'last_visit' => '2024-01-14', 'condition' => 'Diabetes'],
-    ['id' => 'PT-00003', 'name' => 'Muhammad Usman', 'last_visit' => '2024-01-13', 'condition' => 'Heart Disease'],
-    ['id' => 'PT-00004', 'name' => 'Ayesha Siddiqui', 'last_visit' => '2024-01-12', 'condition' => 'Asthma'],
-];
+        // ===== TOTAL PRESCRIPTIONS =====
+        $stmt = $pdo->prepare("SELECT COUNT(*) as total FROM prescriptions WHERE doctor_id = ?");
+        $stmt->execute([$doctor_user_id]);
+        $stats['total_prescriptions'] = $stmt->fetch()['total'];
 
-// Pending tasks (mock data)
-$stats['pending_tasks'] = [
-    ['task' => 'Review lab results for Muhammad Usman', 'priority' => 'High'],
-    ['task' => 'Complete prescription for Fatima Ali', 'priority' => 'Medium'],
-    ['task' => 'Follow-up call with Ahmed Khan', 'priority' => 'Low'],
-];
+        // ===== PENDING LAB RESULTS =====
+        $stmt = $pdo->prepare("
+            SELECT COUNT(*) as total 
+            FROM lab_results 
+            WHERE doctor_id = ? AND status = 'Pending'
+        ");
+        $stmt->execute([$doctor_user_id]);
+        $stats['pending_lab_results'] = $stmt->fetch()['total'];
+
+        // ===== TODAY'S SCHEDULE =====
+        $stmt = $pdo->prepare("
+            SELECT 
+                a.appointment_time,
+                p.full_name as patient_name,
+                a.type,
+                a.status
+            FROM appointments a
+            JOIN patients p ON a.patient_id = p.id
+            WHERE a.doctor_id = ? AND a.appointment_date = CURDATE()
+            ORDER BY a.appointment_time ASC
+        ");
+        $stmt->execute([$doctor_user_id]);
+        $schedule = $stmt->fetchAll();
+        
+        foreach ($schedule as $row) {
+            $stats['today_schedule'][] = [
+                'time' => date('h:i A', strtotime($row['appointment_time'])),
+                'patient' => $row['patient_name'],
+                'type' => $row['type'],
+                'status' => $row['status']
+            ];
+        }
+
+        // ===== RECENT PATIENTS =====
+        $stmt = $pdo->prepare("
+            SELECT 
+                p.patient_id,
+                p.full_name,
+                p.date_of_birth,
+                p.blood_group,
+                MAX(a.appointment_date) as last_visit
+            FROM patients p
+            LEFT JOIN appointments a ON p.id = a.patient_id AND a.doctor_id = ?
+            WHERE p.created_by = ?
+            GROUP BY p.id
+            ORDER BY last_visit DESC, p.created_at DESC
+            LIMIT 10
+        ");
+        $stmt->execute([$doctor_user_id, $doctor_user_id]);
+        $patients = $stmt->fetchAll();
+        
+        foreach ($patients as $patient) {
+            // Calculate age
+            $age = '';
+            if ($patient['date_of_birth']) {
+                $dob = new DateTime($patient['date_of_birth']);
+                $now = new DateTime();
+                $age = $dob->diff($now)->y . ' years';
+            }
+            
+            $stats['recent_patients'][] = [
+                'id' => $patient['patient_id'],
+                'name' => $patient['full_name'],
+                'age' => $age,
+                'blood_group' => $patient['blood_group'] ?? 'N/A',
+                'last_visit' => $patient['last_visit'] ?? 'Never'
+            ];
+        }
+
+        // ===== PENDING TASKS (from lab results and appointments) =====
+        // Get pending lab results
+        $stmt = $pdo->prepare("
+            SELECT 
+                'Lab Result' as type,
+                CONCAT('Review lab results for ', p.full_name) as task,
+                'High' as priority,
+                lr.id as task_id
+            FROM lab_results lr
+            JOIN patients p ON lr.patient_id = p.id
+            WHERE lr.doctor_id = ? AND lr.status = 'Pending'
+            LIMIT 5
+        ");
+        $stmt->execute([$doctor_user_id]);
+        $lab_tasks = $stmt->fetchAll();
+        
+        // Get pending appointments
+        $stmt = $pdo->prepare("
+            SELECT 
+                'Appointment' as type,
+                CONCAT('Follow-up with ', p.full_name) as task,
+                'Medium' as priority,
+                a.id as task_id
+            FROM appointments a
+            JOIN patients p ON a.patient_id = p.id
+            WHERE a.doctor_id = ? AND a.status = 'Scheduled' AND a.appointment_date > CURDATE()
+            LIMIT 3
+        ");
+        $stmt->execute([$doctor_user_id]);
+        $appointment_tasks = $stmt->fetchAll();
+        
+        // Combine tasks
+        $all_tasks = array_merge($lab_tasks, $appointment_tasks);
+        
+        // Sort by priority
+        $priority_order = ['High' => 1, 'Medium' => 2, 'Low' => 3];
+        usort($all_tasks, function($a, $b) use ($priority_order) {
+            return $priority_order[$a['priority']] - $priority_order[$b['priority']];
+        });
+        
+        foreach ($all_tasks as $task) {
+            $stats['pending_tasks'][] = [
+                'task' => $task['task'],
+                'priority' => $task['priority'],
+                'type' => $task['type']
+            ];
+        }
+        
+    } catch (PDOException $e) {
+        error_log("Error fetching doctor dashboard data: " . $e->getMessage());
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -369,7 +483,8 @@ $stats['pending_tasks'] = [
         .status-badge.completed { background: #d4edda; color: var(--good); }
         .status-badge.in-progress { background: #fff3cd; color: #856404; }
         .status-badge.scheduled { background: #d1ecf1; color: #0c5460; }
-        .status-badge.pending { background: #f8d7da; color: var(--error); }
+        .status-badge.cancelled { background: #f8d7da; color: var(--error); }
+        .status-badge.no-show { background: #f8d7da; color: var(--error); }
 
         .priority-badge {
             display: inline-block;
@@ -438,6 +553,27 @@ $stats['pending_tasks'] = [
             font-size: 48px;
             margin-bottom: 12px;
             display: block;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            background: var(--line-soft);
+        }
+
+        .task-item .task-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
         }
 
         .toast-container {
@@ -693,6 +829,9 @@ $stats['pending_tasks'] = [
                     <i class="fas fa-clock"></i> System Time: <?php echo formatDateTime('now'); ?> 
                     (<?php echo $settings['timezone'] ?? 'UTC'; ?>)
                 </span>
+                <span style="font-size: 14px; color: var(--ink-soft);">
+                    <i class="fas fa-users"></i> Total Patients: <strong><?php echo $stats['total_patients']; ?></strong>
+                </span>
             </div>
         </div>
 
@@ -756,22 +895,22 @@ $stats['pending_tasks'] = [
                 </div>
             </div>
             <div class="action-grid">
-                <a href="#" class="action-btn green">
+                <a href="add-patient.php" class="action-btn green">
                     <i class="fas fa-user-plus"></i> New Patient
                 </a>
-                <a href="#" class="action-btn blue">
+                <a href="schedule-appointment.php" class="action-btn blue">
                     <i class="fas fa-calendar-plus"></i> Schedule Appointment
                 </a>
-                <a href="#" class="action-btn purple">
+                <a href="prescriptions.php" class="action-btn purple">
                     <i class="fas fa-prescription"></i> Write Prescription
                 </a>
-                <a href="#" class="action-btn orange">
+                <a href="lab-results.php" class="action-btn orange">
                     <i class="fas fa-flask"></i> View Lab Results
                 </a>
-                <a href="#" class="action-btn">
+                <a href="patients.php" class="action-btn">
                     <i class="fas fa-users"></i> Patient List
                 </a>
-                <a href="#" class="action-btn" style="background: #5c6770;">
+                <a href="telemedicine.php" class="action-btn" style="background: #5c6770;">
                     <i class="fas fa-video"></i> Telemedicine
                 </a>
             </div>
@@ -787,7 +926,7 @@ $stats['pending_tasks'] = [
                         <p class="subtitle">Your appointments for today</p>
                     </div>
                 </div>
-                <a href="#" class="btn btn-primary btn-sm">
+                <a href="schedule-appointment.php" class="btn btn-primary btn-sm">
                     <i class="fas fa-plus"></i> Add Appointment
                 </a>
             </div>
@@ -840,7 +979,7 @@ $stats['pending_tasks'] = [
                             <p class="subtitle">Recently visited patients</p>
                         </div>
                     </div>
-                    <a href="#" class="btn btn-secondary btn-sm">
+                    <a href="patients.php" class="btn btn-secondary btn-sm">
                         <i class="fas fa-arrow-right"></i> View All
                     </a>
                 </div>
@@ -851,7 +990,8 @@ $stats['pending_tasks'] = [
                             <tr>
                                 <th>ID</th>
                                 <th>Name</th>
-                                <th>Condition</th>
+                                <th>Age</th>
+                                <th>Blood Group</th>
                                 <th>Last Visit</th>
                             </tr>
                         </thead>
@@ -860,8 +1000,9 @@ $stats['pending_tasks'] = [
                             <tr>
                                 <td><span class="code-badge"><?php echo htmlspecialchars($patient['id']); ?></span></td>
                                 <td><?php echo htmlspecialchars($patient['name']); ?></td>
-                                <td><?php echo htmlspecialchars($patient['condition']); ?></td>
-                                <td><?php echo formatDate($patient['last_visit']); ?></td>
+                                <td><?php echo htmlspecialchars($patient['age']); ?></td>
+                                <td><?php echo htmlspecialchars($patient['blood_group']); ?></td>
+                                <td><?php echo $patient['last_visit'] !== 'Never' ? formatDate($patient['last_visit']) : 'Never'; ?></td>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -869,7 +1010,7 @@ $stats['pending_tasks'] = [
                     <?php else: ?>
                     <div class="empty-state">
                         <i class="fas fa-user-clock"></i>
-                        <p>No recent patients.</p>
+                        <p>No patients yet. Start by adding your first patient.</p>
                     </div>
                     <?php endif; ?>
                 </div>
@@ -889,14 +1030,17 @@ $stats['pending_tasks'] = [
                 <?php if (count($stats['pending_tasks']) > 0): ?>
                 <div style="display: flex; flex-direction: column; gap: 12px;">
                     <?php foreach ($stats['pending_tasks'] as $task): ?>
-                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--surface); border-radius: var(--radius-sm);">
-                        <div style="display: flex; align-items: center; gap: 12px;">
+                    <div class="task-item">
+                        <div class="task-info">
                             <span class="priority-badge <?php echo strtolower($task['priority']); ?>">
                                 <?php echo htmlspecialchars($task['priority']); ?>
                             </span>
                             <span><?php echo htmlspecialchars($task['task']); ?></span>
+                            <span style="font-size: 11px; color: var(--ink-faint);">
+                                <i class="fas fa-tag"></i> <?php echo htmlspecialchars($task['type']); ?>
+                            </span>
                         </div>
-                        <button class="btn btn-success btn-xs" onclick="markTaskComplete(this)">
+                        <button class="btn btn-success btn-xs" onclick="markTaskComplete(this, '<?php echo addslashes($task['task']); ?>')">
                             <i class="fas fa-check"></i> Complete
                         </button>
                     </div>
@@ -1032,29 +1176,26 @@ $stats['pending_tasks'] = [
         // ============================================
         // MARK TASK COMPLETE
         // ============================================
-        function markTaskComplete(button) {
-            const taskDiv = button.closest('div[style*="display: flex; align-items: center;"]');
-            const taskText = taskDiv.querySelector('span:last-child')?.textContent || 'Task';
-            
+        function markTaskComplete(button, taskName) {
             showDialog(
                 'Complete Task',
-                `Mark "<strong>${taskText}</strong>" as complete?`,
+                `Mark "<strong>${taskName}</strong>" as complete?`,
                 'success',
                 'Yes, Complete',
                 'Cancel'
             ).then((confirmed) => {
                 if (confirmed) {
-                    // Animate removal
-                    taskDiv.style.transition = 'all 0.3s ease';
-                    taskDiv.style.opacity = '0';
-                    taskDiv.style.transform = 'translateX(20px)';
+                    const taskItem = button.closest('.task-item');
+                    taskItem.style.transition = 'all 0.3s ease';
+                    taskItem.style.opacity = '0';
+                    taskItem.style.transform = 'translateX(20px)';
                     
                     setTimeout(() => {
-                        taskDiv.remove();
+                        taskItem.remove();
                         showToast('Task Completed', 'Task marked as complete! 🎉', 'success');
                         
                         // Check if no tasks left
-                        const remaining = document.querySelectorAll('[style*="display: flex; align-items: center;"]').length;
+                        const remaining = document.querySelectorAll('.task-item').length;
                         if (remaining === 0) {
                             const container = document.querySelector('.card:last-child');
                             const emptyState = document.createElement('div');
@@ -1075,7 +1216,8 @@ $stats['pending_tasks'] = [
         // ============================================
         window.addEventListener('DOMContentLoaded', function() {
             const name = '<?php echo htmlspecialchars($doctor_name); ?>';
-            showToast('Welcome Doctor', `Welcome back, Dr. ${name}! You have ${<?php echo $stats['pending_appointments']; ?>} pending appointments today.`, 'success', 4000);
+            const pending = <?php echo $stats['pending_appointments']; ?>;
+            showToast('Welcome Doctor', `Welcome back, Dr. ${name}! You have ${pending} pending appointment${pending !== 1 ? 's' : ''} today.`, 'success', 4000);
         });
     </script>
 </body>
