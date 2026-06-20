@@ -1174,7 +1174,7 @@ try {
                                        class="btn btn-primary btn-xs" title="View Prescription" onclick="openModal(event, <?php echo $prescription['id']; ?>)">
                                         <i class="fas fa-eye"></i>
                                     </a>
-                                    <a href="edit-prescription.php?id=<?php echo $prescription['id']; ?>" 
+                                    <a href="write-prescription.php?id=<?php echo $prescription['id']; ?>" 
                                        class="btn btn-warning btn-xs" title="Edit">
                                         <i class="fas fa-edit"></i>
                                     </a>

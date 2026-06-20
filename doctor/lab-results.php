@@ -1090,7 +1090,7 @@ $status_icons = [
                     <a href="lab-results.php" class="btn btn-secondary btn-sm">
                         <i class="fas fa-sync-alt"></i> Refresh
                     </a>
-                    <a href="#" class="btn btn-primary btn-sm">
+                    <a href="add-test.php" class="btn btn-primary btn-sm">
                         <i class="fas fa-plus"></i> New Lab Test
                     </a>
                 </div>
