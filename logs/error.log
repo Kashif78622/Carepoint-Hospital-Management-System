@@ -2126,3 +2126,137 @@
 [21-Jun-2026 03:32:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
 [21-Jun-2026 03:32:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
 [21-Jun-2026 03:32:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 03:37:57 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 03:37:57 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 03:37:57 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:05:36 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:05:36 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:05:36 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:05:36 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:05:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:05:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:05:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:05:45 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:05:45 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:05:45 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:05:45 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:05:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:05:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:05:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:05:50 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:05:54 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:05:54 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:05:54 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:05:54 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:05:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:05:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:05:56 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:05:56 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:07:06 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:07:06 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:07:06 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:07:06 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:07:26 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:07:26 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:07:26 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:11:42 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:11:42 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:11:42 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:25:59 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:25:59 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:25:59 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:26:13 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:26:13 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:26:13 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:26:13 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:26:16 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:26:16 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:26:16 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:26:54 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:26:54 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:26:54 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:27:03 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:27:03 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:27:03 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:27:03 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:27:06 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:27:06 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:27:06 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:27:06 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:27:22 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:27:22 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:27:22 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:27:22 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:27:28 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:27:28 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:27:28 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:29:38 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:29:38 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:29:38 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:30:15 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:30:15 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:30:15 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:30:31 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:30:31 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:30:31 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:30:57 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:30:57 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:30:57 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:31:04 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:31:04 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:31:04 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:31:17 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:31:17 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:31:17 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:31:19 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:31:19 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:31:19 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:31:29 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:31:29 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:31:29 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:43:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:43:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:43:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:43:50 Asia/Karachi] Error fetching report data: SQLSTATE[42000]: Syntax error or access violation: 1305 FUNCTION carepoint_hms.DATE_MIN does not exist
+[21-Jun-2026 04:44:04 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:04 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:04 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:44:04 Asia/Karachi] Error fetching report data: SQLSTATE[42000]: Syntax error or access violation: 1305 FUNCTION carepoint_hms.DATE_MIN does not exist
+[21-Jun-2026 04:44:32 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:32 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:32 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:44:37 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:37 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:37 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:44:37 Asia/Karachi] Error fetching tax rate: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'carepoint_hms.billing_settings' doesn't exist
+[21-Jun-2026 04:44:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:43 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:44:44 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:44 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:44 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:44:48 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:48 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:48 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:44:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 07:44:50 Asia/Karachi] Error fetching report data: SQLSTATE[42000]: Syntax error or access violation: 1305 FUNCTION carepoint_hms.DATE_MIN does not exist
+[21-Jun-2026 04:44:53 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:44:53 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:44:53 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:46:35 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:46:35 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:46:35 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:46:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:46:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:46:50 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:47:11 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:47:11 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:47:11 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:48:10 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:48:10 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:48:10 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
+[21-Jun-2026 04:48:22 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 39
+[21-Jun-2026 04:48:22 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 40
+[21-Jun-2026 04:48:22 Europe/Berlin] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\carepoint\config.php on line 41
