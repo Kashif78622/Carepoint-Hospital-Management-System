@@ -152,6 +152,147 @@ function checkLoginAttempts($identifier) {
 }
 
 // =============================================
+// FIND USER BY ID OR EMAIL (with patient support)
+// =============================================
+function findUser($pdo, $identifier) {
+    // First try to find in users table
+    $stmt = $pdo->prepare("
+        SELECT id, user_id, email, password_hash, role, full_name, is_active 
+        FROM users 
+        WHERE user_id = ? OR email = ?
+        LIMIT 1
+    ");
+    $stmt->execute([$identifier, $identifier]);
+    $user = $stmt->fetch();
+    
+    // If found, return it
+    if ($user) {
+        return $user;
+    }
+    
+    // If not found, check if it's a patient
+    // Patient ID format: PT-XXXXX
+    if (strpos($identifier, 'PT-') === 0) {
+        // Try to find patient in patients table
+        $stmt = $pdo->prepare("
+            SELECT id, patient_id as user_id, email, full_name 
+            FROM patients 
+            WHERE patient_id = ? OR email = ?
+            LIMIT 1
+        ");
+        $stmt->execute([$identifier, $identifier]);
+        $patient = $stmt->fetch();
+        
+        if ($patient) {
+            // Check if this patient has a user account
+            $stmt = $pdo->prepare("
+                SELECT id, user_id, email, password_hash, role, full_name, is_active 
+                FROM users 
+                WHERE user_id = ? OR email = ?
+                LIMIT 1
+            ");
+            $stmt->execute([$patient['user_id'], $patient['email']]);
+            $existing_user = $stmt->fetch();
+            
+            if ($existing_user) {
+                return $existing_user;
+            }
+            
+            // Create a user account for this patient
+            // Generate a default password hash (the patient will need to reset)
+            // For now, we'll check if the password matches a default or use patient ID
+            $default_password = $patient['user_id']; // Use patient ID as default password
+            $password_hash = password_hash($default_password, PASSWORD_BCRYPT);
+            
+            $stmt = $pdo->prepare("
+                INSERT INTO users (user_id, email, password_hash, role, full_name, is_active)
+                VALUES (?, ?, ?, 'patient', ?, 1)
+            ");
+            
+            try {
+                $stmt->execute([
+                    $patient['user_id'],
+                    $patient['email'],
+                    $password_hash,
+                    $patient['full_name']
+                ]);
+                
+                // Get the newly created user
+                $user_id = $pdo->lastInsertId();
+                $stmt = $pdo->prepare("
+                    SELECT id, user_id, email, password_hash, role, full_name, is_active 
+                    FROM users 
+                    WHERE id = ?
+                ");
+                $stmt->execute([$user_id]);
+                return $stmt->fetch();
+            } catch (PDOException $e) {
+                error_log("Failed to create patient user account: " . $e->getMessage());
+                return null;
+            }
+        }
+    }
+    
+    // Also check if it's a patient email
+    $stmt = $pdo->prepare("
+        SELECT id, patient_id as user_id, email, full_name 
+        FROM patients 
+        WHERE email = ?
+        LIMIT 1
+    ");
+    $stmt->execute([$identifier]);
+    $patient = $stmt->fetch();
+    
+    if ($patient) {
+        // Check if this patient has a user account
+        $stmt = $pdo->prepare("
+            SELECT id, user_id, email, password_hash, role, full_name, is_active 
+            FROM users 
+            WHERE user_id = ? OR email = ?
+            LIMIT 1
+        ");
+        $stmt->execute([$patient['user_id'], $patient['email']]);
+        $existing_user = $stmt->fetch();
+        
+        if ($existing_user) {
+            return $existing_user;
+        }
+        
+        // Create a user account for this patient
+        $default_password = $patient['user_id'];
+        $password_hash = password_hash($default_password, PASSWORD_BCRYPT);
+        
+        $stmt = $pdo->prepare("
+            INSERT INTO users (user_id, email, password_hash, role, full_name, is_active)
+            VALUES (?, ?, ?, 'patient', ?, 1)
+        ");
+        
+        try {
+            $stmt->execute([
+                $patient['user_id'],
+                $patient['email'],
+                $password_hash,
+                $patient['full_name']
+            ]);
+            
+            $user_id = $pdo->lastInsertId();
+            $stmt = $pdo->prepare("
+                SELECT id, user_id, email, password_hash, role, full_name, is_active 
+                FROM users 
+                WHERE id = ?
+            ");
+            $stmt->execute([$user_id]);
+            return $stmt->fetch();
+        } catch (PDOException $e) {
+            error_log("Failed to create patient user account: " . $e->getMessage());
+            return null;
+        }
+    }
+    
+    return null;
+}
+
+// =============================================
 // MAIN LOGIN LOGIC
 // =============================================
 try {
@@ -213,15 +354,8 @@ try {
         exit;
     }
     
-    // Find user
-    $stmt = $pdo->prepare("
-        SELECT id, user_id, email, password_hash, role, full_name, is_active 
-        FROM users 
-        WHERE user_id = ? OR email = ?
-        LIMIT 1
-    ");
-    $stmt->execute([$user_id, $user_id]);
-    $user = $stmt->fetch();
+    // Find user (including patient support)
+    $user = findUser($pdo, $user_id);
     
     // User not found
     if (!$user) {
@@ -236,7 +370,29 @@ try {
     // =============================================
     // VERIFY PASSWORD
     // =============================================
-    if (!verifyPassword($password, $user['password_hash'])) {
+    // Special handling for patient default password
+    if ($user['role'] === 'patient') {
+        // Check if patient exists and password matches patient ID
+        $stmt = $pdo->prepare("SELECT patient_id FROM patients WHERE patient_id = ? OR email = ?");
+        $stmt->execute([$user['user_id'], $user['email']]);
+        $patient = $stmt->fetch();
+        
+        if ($patient) {
+            // If password is the patient ID, allow login
+            if ($password === $patient['patient_id']) {
+                // This is the default password, allow login
+                $password_valid = true;
+            } else {
+                $password_valid = verifyPassword($password, $user['password_hash']);
+            }
+        } else {
+            $password_valid = verifyPassword($password, $user['password_hash']);
+        }
+    } else {
+        $password_valid = verifyPassword($password, $user['password_hash']);
+    }
+    
+    if (!$password_valid) {
         logLoginAttempt($user['user_id'], $user['email'], $ip, $user_agent, false);
         echo json_encode([
             'success' => false,
